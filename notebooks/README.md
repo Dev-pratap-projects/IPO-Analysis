@@ -1,0 +1,3 @@
+# notebooks
+Exploration only. Final, reusable logic moves to src/. Naming: 01_first_look.ipynb, 02_eda.ipynb, ...
+01_first_look.ipynb is included as a starter.

@@ -1,0 +1,29 @@
+api:                          # Upstox (optional path, needs a trading account)
+  base_url: "https://api.upstox.com"
+  records_per_page: 30        # API maximum
+  min_interval_sec: 0.2       # polite throttle (5 req/sec; the limit is 50/sec)
+
+collection:
+  statuses: ["listed"]        # add "open", "upcoming", "closed" later if needed
+  issue_types: ["regular", "sme"]
+  max_pages: 200              # safety stop so a bug can never loop forever
+
+paths:
+  raw_listings: "data/raw/listings"
+  raw_details: "data/raw/details"
+  raw_prices: "data/raw/prices"
+  raw_market: "data/raw/market"
+  interim: "data/interim"
+
+kaggle:                       # the IPO history file (any .xlsx/.csv works)
+  folder: "data/raw/kaggle"
+  filename: "Initial_Public_Offering_Updated.xlsx"
+  date_col: "Date"            # listing date
+  name_col: "IPO_Name"
+  # Only needed for fetch_prices.py (company-wise prices). The file has no ticker column, so leave unused for now.
+  symbol_col: "TICKER_NOT_AVAILABLE"
+  listing_date_col: "Date"
+
+prices:
+  window_days: 60             # calendar days of price history after listing
+  sleep_sec: 0.5              # polite pause between Yahoo calls

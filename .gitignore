@@ -1,0 +1,25 @@
+# secrets
+.env
+
+# data (large / reproducible - regenerate with the scripts)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# logs and models
+logs/*
+!logs/.gitkeep
+models/*
+!models/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
